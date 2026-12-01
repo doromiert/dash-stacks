@@ -1,4 +1,5 @@
 import {stackPath,stackKey} from './stackContents.js';
+import {FilenameMarquee} from './filenameMarquee.js';
 import { NativeFileDrag } from './nativeDrag.js';
 import Shell from 'gi://Shell';
 import { AppFolderPins } from "./appFolders.js";
@@ -10,7 +11,6 @@ import Clutter from "gi://Clutter";
 import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 import GObject from "gi://GObject";
-import Pango from "gi://Pango";
 import St from "gi://St";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
@@ -176,17 +176,10 @@ const StackItem = GObject.registerClass(
         iconBin.add_child(overlay);
       }
 
-      let label = new St.Label({
-        text: displayName, // use the injected name here
-        style_class: "stack-item-label",
-        style: "max-width: 68px;",
-      });
-
-      label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-      label.clutter_text.line_wrap = false;
+      this._filenameMarquee = new FilenameMarquee(this, displayName);
 
       box.add_child(iconBin);
-      box.add_child(label);
+      box.add_child(this._filenameMarquee.actor);
       this.set_child(box);
 
       this.connect("clicked", () => {
@@ -215,6 +208,7 @@ const StackItem = GObject.registerClass(
       });
 
       draggable.connect("drag-begin", () => {
+        this._filenameMarquee.stop();
         Main.overview.beginItemDrag(this);
       });
       draggable.connect("drag-end", () => Main.overview.endItemDrag(this));

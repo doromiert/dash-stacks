@@ -12,6 +12,18 @@ keyboard focus or drag a pin towards an edge to scroll. Touch and trackpad
 scrolling glide after release and stop on fresh input; reduced motion is respected.
 Inside padding and outside horizontal limits follow the vertical spacing.
 
+## Read long filenames
+
+Hover a clipped filename in a folder stack to scroll it from beginning to end.
+It pauses at both ends and repeats while hovered. The tile and grid stay fixed;
+leaving, closing the popup or beginning a drag stops the scroll and restores the
+ellipsis. Names that fit stay still. With animations disabled, a static tooltip
+shows the full filename instead. Accessible names always contain the full text.
+
+`tests/marquee.js` exercises native pointer hover, complete suffix reveal, fixed
+grid bounds, fitting/Unicode filenames, reduced motion and popup cleanup at
+normal and doubled scale in a private GNOME session.
+
 
 ## Drag files into apps
 
