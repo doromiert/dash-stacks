@@ -5,7 +5,8 @@
   "shell-version": [
     "50",
     "49",
-    "48"
+    "48",
+    "51"
   ],
   "url": "https://github.com/doromiert/dash-stacks",
   "settings-schema": "org.gnome.shell.extensions.dash-stacks"

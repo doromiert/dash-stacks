@@ -130,7 +130,7 @@ const StackItem = GObject.registerClass(
       }
 
       let box = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
       });
@@ -230,7 +230,7 @@ const StackPopup = GObject.registerClass(
     _init(stackConfig, sourceActor) {
       super._init({
         style_class: "stack-popup-wrapper",
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         reactive: true,
         width: CONFIG.popupWidth,
       });
@@ -245,13 +245,13 @@ const StackPopup = GObject.registerClass(
 
       let contentBox = new St.BoxLayout({
         style_class: "stack-popup-content",
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         height: CONFIG.popupHeight,
       });
 
       this.header = new St.BoxLayout({
         style_class: "stack-header",
-        vertical: false,
+        orientation: Clutter.Orientation.HORIZONTAL,
         x_expand: true,
         y_align: Clutter.ActorAlign.CENTER,
       });
@@ -386,7 +386,7 @@ const StackPopup = GObject.registerClass(
       });
 
       this.grid = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         style: "spacing: 12px;",
         x_expand: true,
         y_expand: true,
@@ -681,7 +681,7 @@ const StackButton = GObject.registerClass(
 
     _createAutoIconWidget(fullPath, size = 64) {
       let grid = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         style_class: "stack-auto-icon",
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
