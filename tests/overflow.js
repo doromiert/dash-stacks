@@ -168,7 +168,11 @@ export async function runOverflow(extension) {
     assert(fit.hadjustment.value === 0 && !fit.get_effect('fade').enabled, 'fades/offset remain after removing overflow');
     await snapshot('fit');
     dot.hide();
+    const oldDock = extension._dock;
+    oldDock.queueLayout();
     extension.disable();
+    oldDock.queueLayout();
+    assert(!oldDock._layoutId, 'retired dock scheduled a layout');
     assert(dash._box.get_parent() === dash._dashContainer && dash._showAppsIcon.get_parent() === dash._dashContainer, 'native parenting not restored');
     extension.enable();
     await delay(180);

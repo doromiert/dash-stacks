@@ -42,6 +42,8 @@ export class ScrollableDash {
         this.row.add_child(dash._showAppsIcon);
         this._parent.insert_child_at_index(this.row, 0);
         dash._adjustIconSize = () => this.queueLayout();
+        // Shell can destroy the dash before disabling extensions on logout.
+        this._destroyId = dash._box.connect('destroy', () => this._stopLayout());
         this._addedId = dash._box.connect('child-added', () => this.queueLayout());
         this._removedId = dash._box.connect('child-removed', () => this.queueLayout());
         this._styleId = dash.connect('style-changed', () => this.queueLayout());
@@ -90,7 +92,7 @@ export class ScrollableDash {
     }
 
     queueLayout() {
-        if (this._layoutId) return;
+        if (this._stopped || this._layoutId) return;
         this._layoutId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
             this._layoutId = 0;
             this._layout();
@@ -300,10 +302,18 @@ export class ScrollableDash {
         this._dragScrollId = 0;
     }
 
-    destroy() {
-        this._stopMomentum();
+    _stopLayout() {
+        this._stopped = true;
         this._stopDragScroll();
         if (this._layoutId) global.compositor.get_laters().remove(this._layoutId);
+        this._layoutId = 0;
+    }
+
+    destroy() {
+        if (this._stopped) return;
+        this._stopLayout();
+        this.dash._box.disconnect(this._destroyId);
+        this._stopMomentum();
         DND.removeDragMonitor(this._dragMonitor);
         this._dragEndIds.forEach(id => Main.overview.disconnect(id));
         this.scroll.hadjustment.disconnect(this._scrollId);
